@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videoclub · Examen Final Fabiana Mendoza</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="brand display">VIDEO<span>CLUB</span></div>
+    <ul class="navmenu">
+        <li><button data-view="dashboard" class="active">Dashboard</button></li>
+        <li><button data-view="listado">Socios</button></li>
+        <li><button data-view="crear">Nuevo socio</button></li>
+    </ul>
+</nav>
+
+<div class="container">
+
+    <div id="loading" class="loading">Conectando con el servidor...</div>
+
+    <!-- DASHBOARD -->
+    <div class="view" id="view-dashboard">
+        <span class="eyebrow">Panel de gestión</span>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-sub" id="dash-sub">Accesos rápidos a los módulos del sistema Videoclub</p>
+        <div class="ticket-grid">
+            <button class="ticket" onclick="mostrarVista('listado')">
+                <span class="num">MOD · 01</span>
+                <h3>Socios</h3>
+                <p>Ver, buscar, modificar y dar de baja los socios registrados en el club.</p>
+            </button>
+            <button class="ticket" onclick="mostrarVista('crear')">
+                <span class="num">MOD · 02</span>
+                <h3>Alta de socio</h3>
+                <p>Registrar un nuevo socio en la base de datos.</p>
+            </button>
+            <button class="ticket" onclick="mostrarVista('listado')">
+                <span class="num">MOD · 03</span>
+                <h3>Búsqueda</h3>
+                <p>Buscar socios por nombre o apellido desde el listado.</p>
+            </button>
+            <div class="ticket" style="cursor:default;">
+                <span class="num">INFO</span>
+                <h3>Último alta</h3>
+                <p id="dash-ultimo">Sin registros aún</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LISTADO -->
+    <div class="view" id="view-listado">
+        <span class="eyebrow">Módulo 01</span>
+        <h1 class="page-title">Socios</h1>
+        <p class="page-sub">Listado, búsqueda, modificación y baja de socios</p>
+        <div id="listado-msg"></div>
+        <div class="panel">
+            <div class="searchbar">
+                <input type="text" id="buscar-input" placeholder="Buscar por nombre o apellido...">
+                <button class="btn btn-gold" onclick="ejecutarBusqueda()">Buscar</button>
+                <button class="btn btn-outline" onclick="limpiarBusqueda()">Limpiar</button>
+            </div>
+            <div id="tabla-socios"></div>
+        </div>
+    </div>
+
+    <!-- CREAR / EDITAR -->
+    <div class="view" id="view-crear">
+        <span class="eyebrow" id="form-eyebrow">Módulo 02</span>
+        <h1 class="page-title" id="form-title">Nuevo socio</h1>
+        <p class="page-sub" id="form-sub">Completá los datos para dar de alta un socio</p>
+        <div id="form-msg"></div>
+        <div class="panel">
+            <form id="form-socio">
+                <input type="hidden" id="f-id">
+                <div class="row2">
+                    <div class="field">
+                        <label for="f-nom">Nombre</label>
+                        <input type="text" id="f-nom" required>
+                    </div>
+                    <div class="field">
+                        <label for="f-ape">Apellido</label>
+                        <input type="text" id="f-ape" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="f-dir">Dirección</label>
+                    <input type="text" id="f-dir">
+                </div>
+                <div class="row2">
+                    <div class="field">
+                        <label for="f-tel">Teléfono</label>
+                        <input type="text" id="f-tel">
+                    </div>
+                    <div class="field">
+                        <label for="f-fing">Fecha de ingreso</label>
+                        <input type="date" id="f-fing" required>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn btn-gold" id="btn-guardar">Guardar socio</button>
+                    <button type="button" class="btn btn-outline" onclick="mostrarVista('listado')">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
